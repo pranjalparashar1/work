@@ -86,6 +86,14 @@
   #bts{width:min(720px,calc(100% - 32px));background:#000}
   #bts .x{position:absolute;top:8px;right:8px;margin:0;color:#fff;background:rgba(0,0,0,.5);border-radius:6px}
   #bts img{display:block;width:100%;height:auto}
+  .now{margin-top:8px;padding:18px 18px 16px;border:1px solid #111;border-radius:12px}
+  .now h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
+  .now .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1a7f37;box-shadow:0 0 0 3px rgba(26,127,55,.15)}
+  .now p{margin:0 0 14px;color:#333;font-size:15px}
+  .now .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+  .now .go{display:inline-block;padding:9px 16px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+  .now .go:hover{background:#333}
+  .now .cta .m a{color:#888}
   @media (max-width:480px){li{flex-direction:column;gap:2px}}
 </style>
 </head>
@@ -100,6 +108,7 @@
 
 
   <nav>
+    <a href="#now">Currently working on</a>
     <a href="#pm">Product Management</a>
     <a href="#finance">Finance</a>
     <a href="#soon">Coming soon</a>
@@ -108,6 +117,18 @@
     <a href="#books">Books</a>
     <a href="#for-nm" class="dark" id="nm-open">For N / M</a>
   </nav>
+
+  <section id="now">
+    <h2>Currently working on</h2>
+    <div class="now">
+      <h3><span class="live" aria-hidden="true"></span>Owl</h3>
+      <p>A PDF reader for your phone. Open a book, select a passage you love, and tap Clip.</p>
+      <div class="cta">
+        <a class="go" href="https://pranjalparashar1.github.io/owl/" target="_blank" rel="noopener">Try Owl</a>
+        <span class="m">Web app · iPhone first · <a href="https://github.com/pranjalparashar1/owl" target="_blank" rel="noopener">Code</a></span>
+      </div>
+    </div>
+  </section>
 
   <section id="pm">
     <h2>Product Management</h2>
