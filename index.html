@@ -90,10 +90,11 @@
   .now h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
   .now .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1a7f37;box-shadow:0 0 0 3px rgba(26,127,55,.15)}
   .now p{margin:0 0 14px;color:#333;font-size:15px}
+  .now p:has(+ .hint){margin-bottom:6px}
+  .now .hint{color:#777;font-size:13px}
   .now .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
   .now .go{display:inline-block;padding:9px 16px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:14px;font-weight:500}
   .now .go:hover{background:#333}
-  .now .cta .m a{color:#888}
   @media (max-width:480px){li{flex-direction:column;gap:2px}}
 </style>
 </head>
@@ -122,10 +123,10 @@
     <h2>Currently working on</h2>
     <div class="now">
       <h3><span class="live" aria-hidden="true"></span>Owl</h3>
-      <p>A PDF reader for your phone. Open a PDF, select a passage you love, and tap Clip.</p>
+      <p>A PDF reader with Wikipedia lookup built in, so you can look things up without leaving the app. Open a PDF and use Clip to export passages, pages or sections as a mini-PDF or image, then share them.</p>
+      <p class="hint">Best on a phone: tap Share in your browser, then Add to Home Screen.</p>
       <div class="cta">
         <a class="go" href="https://pranjalparashar1.github.io/owl/" target="_blank" rel="noopener">Try Owl</a>
-        <span class="m">Web app · iPhone first · <a href="https://github.com/pranjalparashar1/owl" target="_blank" rel="noopener">Code</a></span>
       </div>
     </div>
   </section>
