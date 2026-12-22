@@ -16,8 +16,9 @@
   body{margin:0;background:#fff;color:#111;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   main{max-width:680px;margin:0 auto;padding:40px 16px 64px}
   h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
-  .contact{margin:0;color:#555;font-size:15px}
-  .contact a{color:#555}
+  .contact{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;font-size:15px}
+  .contact a{display:inline-flex;align-items:center;gap:6px;color:#333}
+  .contact svg{flex:none;width:18px;height:18px}
   nav{position:sticky;top:0;background:#fff;margin:24px -16px 8px;padding:10px 16px;border-bottom:1px solid #eee;display:flex;flex-wrap:wrap;gap:8px;z-index:2}
   nav a{flex:none;padding:6px 12px;border:1px solid #ddd;border-radius:999px;color:#111;text-decoration:none;font-size:14px;white-space:nowrap}
   nav a:hover{background:#f4f4f4}
@@ -73,12 +74,8 @@
   .now h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
   .now .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1a7f37;box-shadow:0 0 0 3px rgba(26,127,55,.15)}
   .now p{margin:0 0 14px;color:#333;font-size:15px}
-  .now p:has(+ .hint){margin-bottom:6px}
-  .now .hint{color:#777;font-size:13px}
-  .now .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
   .now .go{display:inline-block;padding:9px 16px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:14px;font-weight:500}
   .now .go:hover{background:#333}
-  .now .how{color:#111;font-size:14px}
   @media (max-width:480px){li{flex-direction:column;gap:2px}}
 </style>
 </head>
@@ -86,9 +83,10 @@
 <main>
   <h1>Pranjal Parashar</h1>
   <p class="contact">
-    <a href="mailto:pranjalparashar1@gmail.com">pranjalparashar1@gmail.com</a> ·
-    <a href="https://www.linkedin.com/in/pranjalparashar1" target="_blank" rel="noopener">LinkedIn</a> ·
-    <a href="files/Pranjal_Parashar_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="mailto:pranjalparashar1@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/></svg>pranjalparashar1@gmail.com</a>
+    <a href="https://www.linkedin.com/in/pranjalparashar1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+    <a href="https://github.com/pranjalparashar1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.81 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3z"/></svg>GitHub</a>
+    <a href="files/Pranjal_Parashar_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11z"/><path d="M14 2.5v6h6M8 13h8M8 17h5"/></svg>Resume</a>
   </p>
 
 
@@ -106,13 +104,9 @@
   <section id="now">
     <h2>Currently working on</h2>
     <div class="now">
-      <h3><span class="live" aria-hidden="true"></span>Owl</h3>
-      <p>A PDF reader with Wikipedia lookup built in, so you can look things up without leaving the app. Open a PDF and use Clip to export passages, pages or sections as a mini-PDF or image, then share them.</p>
-      <p class="hint">Best on a phone: tap Share in your browser, then Add to Home Screen.</p>
-      <div class="cta">
-        <a class="go" href="https://pranjalparashar1.github.io/owl/" target="_blank" rel="noopener">Try Owl</a>
-        <a class="how" href="files/Building_Owl_PM_Record.pdf" target="_blank" rel="noopener">How I built it: PM record</a>
-      </div>
+      <h3><span class="live" aria-hidden="true"></span>pickone</h3>
+      <p>Guess the most popular song from the options</p>
+      <a class="go" href="https://pickonesong.pages.dev/" target="_blank" rel="noopener">Play pickone</a>
     </div>
   </section>
 
@@ -141,8 +135,8 @@
           </div>
         </details>
       </li>
-      <li><span><a href="files/India_Wellness_Investor_Report_Nov2026.pdf" target="_blank" rel="noopener">India Non-Pharma Health &amp; Wellness: Investor Report</a></span><span class="m">PDF · 24 pp · Nov 2026</span></li>
-      <li><span><a href="files/India_Wellness_Actionable_Insights.pdf" target="_blank" rel="noopener">India Wellness: Actionable Insights</a></span><span class="m">PDF · 14 pp · Nov 2026</span></li>
+      <li><span><a href="files/India_Wellness_Investor_Report_Nov2026.pdf" target="_blank" rel="noopener">India Non-Pharma Health &amp; Wellness: Investor Report</a></span><span class="m">PDF · 13 pp · Nov 2026</span></li>
+      <li><span><a href="files/India_Wellness_Actionable_Insights.pdf" target="_blank" rel="noopener">India Wellness: Actionable Insights</a></span><span class="m">PDF · 7 pp · Nov 2026</span></li>
       <li><span><a href="files/Behavioral_Finance_Article.pdf" target="_blank" rel="noopener">The best strategy to (reliably) make money in the market</a><span class="tag">Behavioral finance</span></span><span class="m">PDF · 4 pp · Mar 2026</span></li>
     </ul>
   </section>
@@ -157,8 +151,8 @@
   <section id="research">
     <h2>Research Reports</h2>
     <ul>
-      <li><span><a href="files/Whey_Protein_Global_Squeeze_and_Coming_Glut.pdf" target="_blank" rel="noopener">Whey Protein: The Global Squeeze and the Coming Glut</a></span><span class="m">PDF · 15 pp · Nov 2026</span></li>
-      <li><span><a href="files/India_Whey_Glut_Who_Wins.pdf" target="_blank" rel="noopener">India's Whey Glut: Who Wins</a></span><span class="m">PDF · 11 pp · Nov 2026</span></li>
+      <li><span><a href="files/Whey_Protein_Global_Squeeze_and_Coming_Glut.pdf" target="_blank" rel="noopener">Whey Protein: The Global Squeeze and the Coming Glut</a></span><span class="m">PDF · 9 pp · Nov 2026</span></li>
+      <li><span><a href="files/India_Whey_Glut_Who_Wins.pdf" target="_blank" rel="noopener">India's Whey Glut: Who Wins</a></span><span class="m">PDF · 6 pp · Nov 2026</span></li>
       <li><span><a href="files/Health_Wellness_Industry_Report_Draft.pdf" target="_blank" rel="noopener">Health &amp; Wellness Industry Report (draft)</a></span><span class="m">PDF · 3 pp · Nov 2026</span></li>
     </ul>
   </section>
@@ -166,17 +160,22 @@
   <section id="projects">
     <h2>Personal Projects</h2>
     <ul>
+      <li><span><a href="https://pranjalparashar1.github.io/owl/" target="_blank" rel="noopener">Owl: PDF reader with Wikipedia lookup and clipping</a></span><span class="m">Web app</span></li>
       <li><span><a href="https://pranjalparashar1.github.io/kiron/" target="_blank" rel="noopener">Kiron: quiz app for remembering what you read</a></span><span class="m">Web app</span></li>
       <li><span><a href="https://pranjalparashar1.github.io/maptro/" target="_blank" rel="noopener">Maptro: every Delhi Metro train on a map, by timetable</a></span><span class="m">Web app · <a href="https://github.com/pranjalparashar1/maptro" target="_blank" rel="noopener">Code</a></span></li>
       <li><span><a href="https://pranjalparashar1.github.io/harveys/" target="_blank" rel="noopener">Harvey's: what to cook right now, from what you have</a></span><span class="m">Web app · <a href="https://github.com/pranjalparashar1/harveys" target="_blank" rel="noopener">Code</a></span></li>
-      <li style="display:block"><span>Cals: AI calorie and protein tracker<span class="tag">Collaborative</span></span>
-        <video controls playsinline muted preload="none" poster="media/cals_demo_poster.jpg"><source src="media/cals_demo.mp4" type="video/mp4"></video></li>
+      <li class="has-note"><span>Cals: AI calorie and protein tracker<span class="tag">Collaborative</span></span>
+        <details class="note">
+          <summary>Demo video</summary>
+          <video controls playsinline muted preload="none" poster="media/cals_demo_poster.jpg"><source src="media/cals_demo.mp4" type="video/mp4"></video>
+        </details>
+      </li>
     </ul>
   </section>
 
   <section id="books">
     <details>
-      <summary>Books read this year (11)</summary>
+      <summary>Books read this year (14)</summary>
       <ul>
         <li><span><a href="https://www.goodreads.com/book/show/38315.Fooled_by_Randomness" target="_blank" rel="noopener">Fooled by Randomness</a><span class="tag">Risk</span></span><span class="m">Nassim Taleb · Incerto</span></li>
         <li><span><a href="https://www.goodreads.com/book/show/242472.The_Black_Swan" target="_blank" rel="noopener">The Black Swan</a><span class="tag">Risk</span></span><span class="m">Nassim Taleb · Incerto</span></li>
@@ -189,6 +188,9 @@
         <li><span><a href="https://www.goodreads.com/book/show/211399783-the-thinking-machine" target="_blank" rel="noopener">The Thinking Machine</a><span class="tag">Technology</span></span><span class="m">Stephen Witt</span></li>
         <li><span><a href="https://www.goodreads.com/book/show/17027594" target="_blank" rel="noopener">What I Learned Losing a Million Dollars</a><span class="tag">Trading psychology</span></span><span class="m">Jim Paul</span></li>
         <li><span><a href="https://www.goodreads.com/book/show/49644992-the-price-of-peace" target="_blank" rel="noopener">The Price of Peace</a><span class="tag">Economics</span><span class="tag">Reading</span></span><span class="m">Zachary D. Carter</span></li>
+        <li><span><a href="https://www.goodreads.com/en/book/show/60509.Technological_Revolutions_and_Financial_Capital" target="_blank" rel="noopener">Technological Revolutions and Financial Capital</a><span class="tag">Economics</span></span><span class="m">Carlota Perez</span></li>
+        <li><span><a href="https://www.goodreads.com/en/book/show/122765395-elon-musk" target="_blank" rel="noopener">Elon Musk</a><span class="tag">Biography</span></span><span class="m">Walter Isaacson</span></li>
+        <li><span><a href="https://www.goodreads.com/en/book/show/7126.The_Count_of_Monte_Cristo" target="_blank" rel="noopener">The Count of Monte Cristo</a><span class="tag">Fiction</span></span><span class="m">Alexandre Dumas</span></li>
       </ul>
     </details>
   </section>
