@@ -12,197 +12,181 @@
 <style>
   *{box-sizing:border-box}
   [hidden]{display:none!important}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%}
   body{margin:0;background:#fff;color:#111;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  main{max-width:680px;margin:0 auto;padding:40px 16px 64px}
-  h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
-  .contact{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;font-size:15px}
-  .contact a{display:inline-flex;align-items:center;gap:6px;color:#333}
-  .contact svg{flex:none;width:18px;height:18px}
-  nav{position:sticky;top:0;background:#fff;margin:24px -16px 8px;padding:10px 16px;border-bottom:1px solid #eee;display:flex;flex-wrap:wrap;gap:8px;z-index:2}
-  nav a{flex:none;padding:6px 12px;border:1px solid #ddd;border-radius:999px;color:#111;text-decoration:none;font-size:14px;white-space:nowrap}
-  nav a:hover{background:#f4f4f4}
-  section{padding-top:24px;scroll-margin-top:110px}
-  h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#777;margin:0 0 8px;font-weight:600}
+  main{max-width:960px;margin:0 auto;padding:48px 24px 64px}
+  header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;margin-bottom:40px}
+  h1{font-size:40px;line-height:1.1;letter-spacing:-.025em;margin:0}
+  .contact{display:flex;align-items:center;gap:4px}
+  .contact a{display:inline-flex;align-items:center;justify-content:center;height:44px;color:#111;text-decoration:none}
+  .contact .logo{width:44px;border-radius:8px}
+  .contact svg{width:20px;height:20px}
+  .contact .mail{margin-right:8px}
+  .contact .mail:hover{text-decoration:underline}
+  .contact .cta{margin-left:8px;padding:0 20px;border-radius:8px;background:#111;color:#fff;font-weight:500}
+  .contact .cta:hover{background:#333}
+  section{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;margin-bottom:28px}
+  h2{font-size:16px;font-weight:600;margin:0;padding:6px 0}
   ul{list-style:none;margin:0;padding:0}
-  li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #eee}
-  li a{color:#111;text-decoration:none}
-  li a:hover{text-decoration:underline}
-  .m{flex:none;color:#888;font-size:13px}
-  .m a{color:#888}
-  .tag{display:inline-block;margin-left:6px;padding:0 8px;border:1px solid #ddd;border-radius:999px;font-size:12px;color:#555;line-height:20px;vertical-align:1px;white-space:nowrap}
-  .tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:#111;color:#fff;font-size:12px;font-weight:700;cursor:pointer;vertical-align:1px;outline:none}
-  .tip .b{display:none;position:absolute;left:50%;top:26px;transform:translateX(-50%);width:min(240px,80vw);padding:8px 10px;background:#111;color:#fff;font-size:13px;font-weight:400;line-height:1.4;border-radius:6px;z-index:3}
-  .tip:hover .b,.tip:focus .b{display:block}
-  video{display:block;width:200px;max-width:60%;margin-top:10px;border-radius:12px;background:#000}
-  details{border-bottom:1px solid #eee}
-  summary{cursor:pointer;padding:12px 0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#777;font-weight:600}
-  details li:last-child{border-bottom:0}
-  li.has-note{flex-wrap:wrap}
-  .note{flex-basis:100%;border:0}
-  .note summary{padding:4px 0 0;font-size:13px;text-transform:none;letter-spacing:0;color:#555;font-weight:400}
-  .note div{margin-top:8px;padding:10px 12px;background:#f7f7f7;border-radius:6px;font-size:14px;color:#333}
-  .note p{margin:0 0 8px}
-  .note p:last-child{margin:0}
-  nav a.dark{background:#111;border-color:#111;color:#fff}
-  nav a.dark:hover{background:#333}
-  dialog{width:min(560px,calc(100% - 32px));max-height:min(85vh,85dvh);margin:auto;padding:0;border:0;border-radius:12px;color:#111;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;margin:0 -12px;padding:6px 12px;border-radius:8px;color:#111;text-decoration:none}
+  .row:hover,.logo:hover{background:#f4f4f4}
+  .now{width:fit-content;margin:-3px -13px;padding:8px 12px;border:1px solid #111}
+  .nb{white-space:nowrap}
+  .i{width:16px;height:16px;margin-left:4px;vertical-align:-3px;fill:none;stroke:#767676;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .m{flex:none;color:#666;font-size:14px}
+  .link,.why summary{color:#666;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .link{border:0;background:none;padding:6px 0}
+  .link:hover,.why summary:hover{color:#111}
+  .why summary{display:inline-block;list-style:none;padding:0 0 6px}
+  .why summary::-webkit-details-marker{display:none}
+  .why p{margin:0 0 10px;font-size:15px;color:#333}
+  dialog{width:min(560px,calc(100% - 32px));max-height:min(85vh,85dvh);margin:auto;padding:0;border:0;border-radius:12px;color:#111;background:#fff;overflow:hidden}
   dialog[open]{display:flex;flex-direction:column}
-  dialog::backdrop{background:rgba(0,0,0,.45)}
-  .dh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #eee}
-  .dh h2{margin:0}
-  .x{border:0;background:none;font-size:24px;line-height:1;padding:4px 8px;margin:-4px -8px;cursor:pointer;color:#555}
-  .db{padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-  .pw{display:flex;gap:8px}
-  .pw input{flex:1;min-width:0;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font:inherit;font-size:16px}
-  .pw button{padding:10px 16px;border:0;border-radius:8px;background:#111;color:#fff;font:inherit;cursor:pointer}
-  .err{min-height:20px;margin:8px 0 0;color:#b00;font-size:13px}
-  .db h3{margin:0 0 4px;font-size:18px}
+  dialog::backdrop{background:rgba(0,0,0,.5)}
+  .dh{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 0 24px}
+  .dh h2{font-size:20px}
+  .x{width:44px;height:44px;border:0;border-radius:8px;background:none;font-size:24px;line-height:1;cursor:pointer;color:#555}
+  .x:hover{background:#f4f4f4}
+  .db{padding:8px 24px 24px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .pw label{display:block;margin-bottom:6px;font-size:14px}
+  .pw div{display:flex;gap:8px}
+  .pw input,.pw button{height:44px;border-radius:8px;font:inherit}
+  .pw input{flex:1;min-width:0;padding:0 12px;border:1px solid #999}
+  .pw button{padding:0 16px;border:0;background:#111;color:#fff;cursor:pointer}
+  .err{min-height:20px;margin:8px 0 0;color:#b00;font-size:14px}
+  .db h3{margin:0 0 4px;font-size:16px}
   .lede{margin:0 0 12px;color:#555;font-size:14px}
-  .ideas{margin:0;padding:0;list-style:none;counter-reset:i}
-  .ideas>li{display:block;padding:0;border-bottom:1px solid #eee;counter-increment:i}
-  .ideas>li:last-child{border-bottom:0}
-  .ideas details{border:0}
-  .ideas summary{display:flex;gap:10px;align-items:baseline;padding:12px 0;font-size:15px;text-transform:none;letter-spacing:0;color:#111;font-weight:500;list-style:none}
+  .ideas{margin:0;padding:0;list-style:none}
+  .ideas summary{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-weight:500;cursor:pointer;list-style:none}
   .ideas summary::-webkit-details-marker{display:none}
-  .ideas summary::before{content:counter(i) ".";flex:none;width:18px;color:#888}
-  .ideas summary::after{content:"+";margin-left:auto;padding-left:12px;color:#888;font-weight:400}
+  .ideas summary::after{content:"+";color:#666;font-weight:400}
   .ideas details[open] summary::after{content:"\2212"}
-  .ideas ul{list-style:disc;margin:0 0 12px;padding:0 0 0 46px;color:#333;font-size:14px}
-  .ideas ul li{display:list-item;padding:2px 0;border:0}
-  .now{margin-top:8px;padding:18px 18px 16px;border:1px solid #111;border-radius:12px}
-  .now h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
-  .now .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1a7f37;box-shadow:0 0 0 3px rgba(26,127,55,.15)}
-  .now p{margin:0 0 14px;color:#333;font-size:15px}
-  .now .go{display:inline-block;padding:9px 16px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:14px;font-weight:500}
-  .now .go:hover{background:#333}
-  @media (max-width:480px){li{flex-direction:column;gap:2px}}
+  .ideas ul{list-style:disc;margin:0 0 12px;padding:0 0 0 20px;color:#333;font-size:15px}
+  .ideas ul li{padding:2px 0}
+  @media (max-width:640px){
+    main{padding:32px 16px 48px}
+    header{margin-bottom:32px}
+    h1{font-size:34px}
+    .contact{flex-wrap:wrap;gap:0 4px}
+    .contact .mail{flex-basis:100%;justify-content:flex-start;margin:0}
+    .contact .cta{order:-1;margin:0 8px 0 0}
+    .contact .mail{order:-2}
+    section{display:block;margin-bottom:28px}
+    h2{font-size:18px;padding:0 0 4px}
+    .row{flex-direction:column;gap:0;padding:10px 12px}
+    .now{margin:4px 0 0}
+    .link{padding:10px 0}
+    .why summary{padding:4px 0 12px}
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>Pranjal Parashar</h1>
-  <p class="contact">
-    <a href="mailto:pranjalparashar1@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/></svg>pranjalparashar1@gmail.com</a>
-    <a href="https://www.linkedin.com/in/pranjalparashar1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-    <a href="https://github.com/pranjalparashar1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.81 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3z"/></svg>GitHub</a>
-    <a href="files/Pranjal_Parashar_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11z"/><path d="M14 2.5v6h6M8 13h8M8 17h5"/></svg>Resume</a>
-  </p>
-
-
-  <nav>
-    <a href="#now">Currently working on</a>
-    <a href="#pm">Product Management</a>
-    <a href="#finance">Finance</a>
-    <a href="#soon">Coming soon</a>
-    <a href="#research">Research Reports</a>
-    <a href="#projects">Personal Projects</a>
-    <a href="#books">Books</a>
-    <a href="#for-nm" class="dark" id="nm-open">For N / M</a>
-  </nav>
+  <header>
+    <h1>Pranjal Parashar</h1>
+    <div class="contact">
+      <a class="mail" href="mailto:pranjalparashar1@gmail.com">pranjalparashar1@gmail.com</a>
+      <a class="logo" href="https://www.linkedin.com/in/pranjalparashar1" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a class="logo" href="https://github.com/pranjalparashar1" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.81 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3z"/></svg></a>
+      <a class="cta" href="files/Pranjal_Parashar_Resume.pdf" target="_blank" rel="noopener">Open resume</a>
+    </div>
+  </header>
 
   <section id="now">
     <h2>Currently working on</h2>
-    <div class="now">
-      <h3><span class="live" aria-hidden="true"></span>pickone</h3>
-      <p>Guess the most popular song from the options</p>
-      <a class="go" href="https://pickonesong.pages.dev/" target="_blank" rel="noopener">Play pickone</a>
+    <div>
+      <a class="row now" href="https://pickonesong.pages.dev/" target="_blank" rel="noopener"><span>pickone: guess the most popular <span class="nb">song<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a>
     </div>
   </section>
 
   <section id="pm">
-    <h2>Product Management</h2>
-    <ul>
-      <li><span><a href="files/Building_Owl_PM_Record.pdf" target="_blank" rel="noopener">Building Owl: product management record</a></span><span class="m">PDF · 7 pp · Nov 2026</span></li>
-      <li><span><a href="files/Building_Kiron_PM_Record.pdf" target="_blank" rel="noopener">Building Kiron: product management record</a></span><span class="m">PDF · 7 pp · Nov 2026</span></li>
-    </ul>
+    <h2>Product management</h2>
+    <div>
+      <ul>
+        <li><a class="row" href="files/Building_Owl_PM_Record.pdf" target="_blank" rel="noopener"><span>Building <span class="nb">Owl<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+        <li><a class="row" href="files/Building_Kiron_PM_Record.pdf" target="_blank" rel="noopener"><span>Building <span class="nb">Kiron<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+      </ul>
+    </div>
   </section>
 
   <section id="finance">
     <h2>Finance</h2>
-    <ul>
-      <li><span><a href="files/Best_Funds_Analysis.pdf" target="_blank" rel="noopener">Best Funds Analysis</a><span class="tip" tabindex="0" role="button" aria-label="About this work">!<span class="b">This analysis and its presentation got me hired as a portfolio manager in my current role.</span></span></span><span class="m">PDF · 5 pp · Feb 2026</span></li>
-      <li class="has-note"><span><a href="tools/Portfolio_tool.html" target="_blank" rel="noopener">Portfolio analysis tool</a></span><span class="m">Interactive · anonymised</span>
-        <details class="note">
-          <summary>Reasoning for it (based on real client interactions)</summary>
-          <div>
-            <p>Client MF portfolios reviewed for drag factors: benchmark returns, fees, sectors, market-cap mix.</p>
-            <p>Example: ₹76L portfolio, half direct, half regular plans. Standard framing: about 1% a year extra in fees (1.5% regular vs 0.5% direct).</p>
-            <p>Reframed in rupees, per fund: fees paid on each regular plan against that fund's gain over its benchmark.</p>
-            <p>Each fund's XIRR calculated from transaction files with actual cash-flow timing. An average fee % would misstate the cost.</p>
-            <p>Client: "I didn't know I was paying this much for funds A, B and C. D is fine."</p>
-            <p>The point was to build a tool → implement → test → iterate with feedback → test → ship, through knowing how to be a bridge between finance and tech.</p>
-          </div>
-        </details>
-      </li>
-      <li><span><a href="files/Behavioral_Finance_Article.pdf" target="_blank" rel="noopener">The best strategy to (reliably) make money in the market</a><span class="tag">Behavioral finance</span></span><span class="m">PDF · 4 pp · Mar 2026</span></li>
-    </ul>
-  </section>
-
-  <section id="soon">
-    <h2>Coming soon</h2>
-    <ul>
-      <li><span>Financial models</span><span class="m">Finance</span></li>
-    </ul>
+    <div>
+      <ul>
+        <li><a class="row" href="files/Best_Funds_Analysis.pdf" target="_blank" rel="noopener"><span>Best Funds <span class="nb">Analysis<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Got me hired as a portfolio manager</span></a></li>
+        <li><a class="row" href="tools/Portfolio_tool.html" target="_blank" rel="noopener"><span>Portfolio analysis <span class="nb">tool<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Anonymised</span></a>
+          <details class="why">
+            <summary>Why I built it</summary>
+            <p>The usual way to describe regular plans is that they cost about 1% a year more than direct plans (1.5% against 0.5%).</p>
+            <p>This tool shows the rupees paid in fees on each regular plan, beside that fund's gain over its benchmark. XIRR uses the actual date of every transaction.</p>
+            <p>One client's reaction: "I didn't know I was paying this much for funds A, B and C. D is fine."</p>
+          </details>
+        </li>
+        <li><a class="row" href="files/Behavioral_Finance_Article.pdf" target="_blank" rel="noopener"><span>The best strategy to (reliably) make money in the <span class="nb">market<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+      </ul>
+    </div>
   </section>
 
   <section id="research">
-    <h2>Research Reports</h2>
-    <ul>
-      <li><span><a href="files/Whey_Protein_Global_Squeeze_and_Coming_Glut.pdf" target="_blank" rel="noopener">Whey Protein: The Global Squeeze and the Coming Glut</a></span><span class="m">PDF · 9 pp · Nov 2026</span></li>
-      <li><span><a href="files/India_Whey_Glut_Who_Wins.pdf" target="_blank" rel="noopener">India's Whey Glut: Who Wins</a></span><span class="m">PDF · 6 pp · Nov 2026</span></li>
-      <li><span><a href="files/India_Wellness_Investor_Report_Nov2026.pdf" target="_blank" rel="noopener">India Non-Pharma Health &amp; Wellness: Investor Report</a></span><span class="m">PDF · 13 pp · Nov 2026</span></li>
-      <li><span><a href="files/India_Wellness_Actionable_Insights.pdf" target="_blank" rel="noopener">India Wellness: Actionable Insights</a></span><span class="m">PDF · 7 pp · Nov 2026</span></li>
-      <li><span><a href="files/Health_Wellness_Industry_Report_Draft.pdf" target="_blank" rel="noopener">Health &amp; Wellness Industry Report (draft)</a></span><span class="m">PDF · 3 pp · Nov 2026</span></li>
-    </ul>
+    <h2>Research reports</h2>
+    <div>
+      <ul>
+        <li><a class="row" href="files/Whey_Protein_Global_Squeeze_and_Coming_Glut.pdf" target="_blank" rel="noopener"><span>Whey Protein: The Global Squeeze and the Coming <span class="nb">Glut<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+        <li><a class="row" href="files/India_Whey_Glut_Who_Wins.pdf" target="_blank" rel="noopener"><span>India's Whey Glut: Who <span class="nb">Wins<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+        <li><a class="row" href="files/India_Wellness_Investor_Report_Nov2026.pdf" target="_blank" rel="noopener"><span>India Non-Pharma Health &amp; Wellness: Investor <span class="nb">Report<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+        <li><a class="row" href="files/India_Wellness_Actionable_Insights.pdf" target="_blank" rel="noopener"><span>India Wellness: Actionable <span class="nb">Insights<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+        <li><a class="row" href="files/Health_Wellness_Industry_Report_Draft.pdf" target="_blank" rel="noopener"><span>Health &amp; Wellness Industry Report <span class="nb">(draft)<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+      </ul>
+    </div>
   </section>
 
   <section id="projects">
-    <h2>Personal Projects</h2>
-    <ul>
-      <li><span><a href="https://pranjalparashar1.github.io/owl/" target="_blank" rel="noopener">Owl: PDF reader with Wikipedia lookup and clipping</a></span><span class="m">Web app</span></li>
-      <li><span><a href="https://pranjalparashar1.github.io/scale/" target="_blank" rel="noopener">Scale: daily weight, calorie and sleep log</a></span><span class="m">Web app</span></li>
-      <li><span><a href="https://pranjalparashar1.github.io/standby/" target="_blank" rel="noopener">StandBy: full-screen timer, stopwatch and counter</a></span><span class="m">Web app</span></li>
-      <li><span><a href="https://pranjalparashar1.github.io/kiron/" target="_blank" rel="noopener">Kiron: quiz app for remembering what you read</a></span><span class="m">Web app</span></li>
-      <li><span><a href="https://pranjalparashar1.github.io/maptro/" target="_blank" rel="noopener">Maptro: every Delhi Metro train on a map, by timetable</a></span><span class="m">Web app · <a href="https://github.com/pranjalparashar1/maptro" target="_blank" rel="noopener">Code</a></span></li>
-      <li><span><a href="https://pranjalparashar1.github.io/harveys/" target="_blank" rel="noopener">Harvey's: what to cook right now, from what you have</a></span><span class="m">Web app · <a href="https://github.com/pranjalparashar1/harveys" target="_blank" rel="noopener">Code</a></span></li>
-      <li class="has-note"><span>Cals: AI calorie and protein tracker<span class="tag">Collaborative</span></span>
-        <details class="note">
-          <summary>Demo video</summary>
-          <video controls playsinline muted preload="none" poster="media/cals_demo_poster.jpg"><source src="media/cals_demo.mp4" type="video/mp4"></video>
-        </details>
-      </li>
-    </ul>
+    <h2>Personal projects</h2>
+    <div>
+      <ul>
+        <li><a class="row" href="https://pranjalparashar1.github.io/owl/" target="_blank" rel="noopener"><span>Owl: PDF reader with Wikipedia lookup and <span class="nb">clipping<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+        <li><a class="row" href="https://pranjalparashar1.github.io/scale/" target="_blank" rel="noopener"><span>Scale: daily weight, calorie and sleep <span class="nb">log<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+        <li><a class="row" href="https://pranjalparashar1.github.io/standby/" target="_blank" rel="noopener"><span>StandBy: full-screen timer, stopwatch and <span class="nb">counter<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+        <li><a class="row" href="https://pranjalparashar1.github.io/kiron/" target="_blank" rel="noopener"><span>Kiron: quiz app for remembering what you <span class="nb">read<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+        <li><a class="row" href="https://pranjalparashar1.github.io/maptro/" target="_blank" rel="noopener"><span>Maptro: every Delhi Metro train on a map, by <span class="nb">timetable<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+        <li><a class="row" href="https://pranjalparashar1.github.io/harveys/" target="_blank" rel="noopener"><span>Harvey's: what to cook right now, from what you <span class="nb">have<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span></a></li>
+        <li><a class="row" aria-label="Play the demo video of Cals, an AI calorie and protein tracker (collaborative)" href="media/cals_demo.mp4" target="_blank" rel="noopener"><span>Cals: AI calorie and protein <span class="nb">tracker<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg></span></span><span class="m">Collaborative</span></a></li>
+      </ul>
+    </div>
   </section>
 
   <section id="books">
-    <details>
-      <summary>Books read this year (14)</summary>
+    <h2>Books</h2>
+    <div>
       <ul>
-        <li><span><a href="https://www.goodreads.com/book/show/38315.Fooled_by_Randomness" target="_blank" rel="noopener">Fooled by Randomness</a><span class="tag">Risk</span></span><span class="m">Nassim Taleb · Incerto</span></li>
-        <li><span><a href="https://www.goodreads.com/book/show/242472.The_Black_Swan" target="_blank" rel="noopener">The Black Swan</a><span class="tag">Risk</span></span><span class="m">Nassim Taleb · Incerto</span></li>
-        <li><span><a href="https://www.goodreads.com/book/show/13530973-antifragile" target="_blank" rel="noopener">Antifragile</a><span class="tag">Risk</span></span><span class="m">Nassim Taleb · Incerto</span></li>
-        <li><span><a href="https://www.goodreads.com/book/show/36064445-skin-in-the-game" target="_blank" rel="noopener">Skin in the Game</a><span class="tag">Risk</span></span><span class="m">Nassim Taleb · Incerto</span></li>
-        <li><span><a href="https://www.goodreads.com/book/show/52215290-alchemy" target="_blank" rel="noopener">Alchemy</a><span class="tag">Behavioral economics</span></span><span class="m">Rory Sutherland</span></li>
-        <li><span><a href="https://www.goodreads.com/book/show/23346490-zero-to-one" target="_blank" rel="noopener">Zero to One</a><span class="tag">Startups</span></span><span class="m">Peter Thiel</span></li>
-        <li><span><a href="https://www.goodreads.com/book/show/11084145-steve-jobs" target="_blank" rel="noopener">Steve Jobs</a><span class="tag">Biography</span></span><span class="m">Walter Isaacson</span></li>
-        <li><span><a href="https://www.goodreads.com/en/book/show/223856801-a-fabulous-debt" target="_blank" rel="noopener">A Fabulous Debt</a><span class="tag">Financial history</span></span><span class="m">Robin Wigglesworth</span></li>
-        <li><span><a href="https://www.goodreads.com/book/show/211399783-the-thinking-machine" target="_blank" rel="noopener">The Thinking Machine</a><span class="tag">Technology</span></span><span class="m">Stephen Witt</span></li>
-        <li><span><a href="https://www.goodreads.com/book/show/17027594" target="_blank" rel="noopener">What I Learned Losing a Million Dollars</a><span class="tag">Trading psychology</span></span><span class="m">Jim Paul</span></li>
-        <li><span><a href="https://www.goodreads.com/book/show/49644992-the-price-of-peace" target="_blank" rel="noopener">The Price of Peace</a><span class="tag">Economics</span><span class="tag">Reading</span></span><span class="m">Zachary D. Carter</span></li>
-        <li><span><a href="https://www.goodreads.com/en/book/show/60509.Technological_Revolutions_and_Financial_Capital" target="_blank" rel="noopener">Technological Revolutions and Financial Capital</a><span class="tag">Economics</span></span><span class="m">Carlota Perez</span></li>
-        <li><span><a href="https://www.goodreads.com/en/book/show/122765395-elon-musk" target="_blank" rel="noopener">Elon Musk</a><span class="tag">Biography</span></span><span class="m">Walter Isaacson</span></li>
-        <li><span><a href="https://www.goodreads.com/en/book/show/7126.The_Count_of_Monte_Cristo" target="_blank" rel="noopener">The Count of Monte Cristo</a><span class="tag">Fiction</span></span><span class="m">Alexandre Dumas</span></li>
+        <li><a class="row" href="https://www.goodreads.com/book/show/49644992-the-price-of-peace" target="_blank" rel="noopener"><span>The Price of <span class="nb">Peace<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Reading now, Zachary D. Carter</span></a></li>
+        <li><a class="row" href="https://www.goodreads.com/book/show/38315.Fooled_by_Randomness" target="_blank" rel="noopener"><span>Fooled by <span class="nb">Randomness<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Nassim Taleb</span></a></li>
+        <li><a class="row" href="https://www.goodreads.com/book/show/242472.The_Black_Swan" target="_blank" rel="noopener"><span>The Black <span class="nb">Swan<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Nassim Taleb</span></a></li>
+        <li><a class="row" href="https://www.goodreads.com/book/show/13530973-antifragile" target="_blank" rel="noopener"><span><span class="nb">Antifragile<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Nassim Taleb</span></a></li>
+        <li class="more" hidden><a class="row" href="https://www.goodreads.com/book/show/36064445-skin-in-the-game" target="_blank" rel="noopener"><span>Skin in the <span class="nb">Game<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Nassim Taleb</span></a></li>
+        <li class="more" hidden><a class="row" href="https://www.goodreads.com/book/show/52215290-alchemy" target="_blank" rel="noopener"><span><span class="nb">Alchemy<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Rory Sutherland</span></a></li>
+        <li class="more" hidden><a class="row" href="https://www.goodreads.com/book/show/23346490-zero-to-one" target="_blank" rel="noopener"><span>Zero to <span class="nb">One<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Peter Thiel</span></a></li>
+        <li class="more" hidden><a class="row" href="https://www.goodreads.com/book/show/11084145-steve-jobs" target="_blank" rel="noopener"><span>Steve <span class="nb">Jobs<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Walter Isaacson</span></a></li>
+        <li class="more" hidden><a class="row" href="https://www.goodreads.com/en/book/show/223856801-a-fabulous-debt" target="_blank" rel="noopener"><span>A Fabulous <span class="nb">Debt<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Robin Wigglesworth</span></a></li>
+        <li class="more" hidden><a class="row" href="https://www.goodreads.com/book/show/211399783-the-thinking-machine" target="_blank" rel="noopener"><span>The Thinking <span class="nb">Machine<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Stephen Witt</span></a></li>
+        <li class="more" hidden><a class="row" href="https://www.goodreads.com/book/show/17027594" target="_blank" rel="noopener"><span>What I Learned Losing a Million <span class="nb">Dollars<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Jim Paul</span></a></li>
+        <li class="more" hidden><a class="row" href="https://www.goodreads.com/en/book/show/60509.Technological_Revolutions_and_Financial_Capital" target="_blank" rel="noopener"><span>Technological Revolutions and Financial <span class="nb">Capital<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Carlota Perez</span></a></li>
+        <li class="more" hidden><a class="row" href="https://www.goodreads.com/en/book/show/122765395-elon-musk" target="_blank" rel="noopener"><span>Elon <span class="nb">Musk<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Walter Isaacson</span></a></li>
+        <li class="more" hidden><a class="row" href="https://www.goodreads.com/en/book/show/7126.The_Count_of_Monte_Cristo" target="_blank" rel="noopener"><span>The Count of Monte <span class="nb">Cristo<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></span><span class="m">Alexandre Dumas</span></a></li>
       </ul>
-    </details>
+      <button class="link" id="more" type="button" aria-expanded="false">Show 10 more</button>
+    </div>
   </section>
+
+  <a class="link" href="#for-nm" id="nm-open">For N / M</a>
 </main>
 <dialog id="nm" aria-labelledby="nm-t">
   <div class="dh"><h2 id="nm-t">For N / M</h2><button class="x" type="button" aria-label="Close" data-close>&times;</button></div>
   <div class="db">
     <form class="pw" id="nm-form" autocomplete="off">
-      <input id="nm-pw" type="password" placeholder="Password" aria-label="Password" autocapitalize="off" autocorrect="off" spellcheck="false">
-      <button type="submit">Open</button>
+      <label for="nm-pw">Password</label>
+      <div><input id="nm-pw" type="password" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button type="submit">Open ideas</button></div>
     </form>
     <p class="err" id="nm-err" role="alert"></p>
     <div id="nm-body" hidden></div>
@@ -241,6 +225,12 @@
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.hasAttribute('data-close'))close()});
   document.getElementById('nm-open').addEventListener('click',function(e){e.preventDefault();open()});
   if(location.hash==='#for-nm')open();
+  var mb=document.getElementById('more');
+  mb.addEventListener('click',function(){
+    var o=mb.getAttribute('aria-expanded')!=='true';
+    document.querySelectorAll('.more').forEach(function(l){l.hidden=!o});
+    mb.setAttribute('aria-expanded',o);mb.textContent=o?'Show fewer':'Show 10 more';
+  });
 })();
 </script>
 </body>
