@@ -63,6 +63,11 @@
   .ideas details[open] summary::after{content:"\2212"}
   .ideas ul{list-style:disc;margin:0 0 12px;padding:0 0 0 20px;color:#333;font-size:15px}
   .ideas ul li{padding:2px 0}
+  .top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+  .top.on{opacity:1;visibility:visible}
+  .top:hover{background:#f4f4f4}
+  .top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  @media print{.top{display:none}}
   @media (max-width:640px){
     main{padding:32px 16px 48px}
     header{margin-bottom:32px}
@@ -180,6 +185,7 @@
 
   <a class="link" href="#for-nm" id="nm-open">For N / M</a>
 </main>
+<button class="top" id="top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
 <dialog id="nm" aria-labelledby="nm-t">
   <div class="dh"><h2 id="nm-t">For N / M</h2><button class="x" type="button" aria-label="Close" data-close>&times;</button></div>
   <div class="db">
@@ -225,6 +231,13 @@
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.hasAttribute('data-close'))close()});
   document.getElementById('nm-open').addEventListener('click',function(e){e.preventDefault();open()});
   if(location.hash==='#for-nm')open();
+  var tb=document.getElementById('top');
+  function onScroll(){tb.classList.toggle('on',window.scrollY>300)}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  tb.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  });
   var mb=document.getElementById('more');
   mb.addEventListener('click',function(){
     var o=mb.getAttribute('aria-expanded')!=='true';
