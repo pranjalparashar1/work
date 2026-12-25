@@ -63,13 +63,12 @@ ol.bl{list-style:none;display:grid;gap:28px;max-width:820px;margin-top:24px}
 .deep,.opp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start;padding-bottom:72px}
 .deep .imgs,.opp .imgs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .deep .imgs{position:sticky;top:72px}
-.deep h3,.opp h3{font-size:24px;font-weight:500;line-height:1.2;margin-bottom:4px}
-.when{font-size:15px;color:var(--mute);margin-bottom:18px}
+.deep h3,.opp h3{font-size:24px;font-weight:500;line-height:1.2;margin-bottom:18px}
 .deep dl{display:grid;gap:18px}
 dt{font-size:14px;margin-bottom:2px}
 .opp dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px 16px;margin-top:16px}
 .moves{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}
-.moves .when{margin:2px 0 12px}
+.moves h3{margin-bottom:12px}
 .moves dl{display:grid;gap:10px;max-width:820px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -115,7 +114,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
 <header class="wrap hero">
   <div>
     <h1>What India can copy from Korea's zero-sugar brands</h1>
-    <p class="lede">Koreans now buy zero-sugar versions for about 45% of their soda, up from 7% in 2020. On Kurly, several brands such as Chilsung Cider and Milkis cost the same with or without sugar, and Coke Zero costs less than Coke. In Korea, zero-sugar soda has stopped growing, and shoppers have moved on to low-sugar sauces, bread, rice and protein. In India, Coca-Cola and PepsiCo already sell zero-sugar soda nationwide, so that category already has two large established sellers. No mass-market Indian brand selling low-sugar sauces, bread, rice or protein foods was found.</p>
+    <p class="lede">Koreans now buy zero-sugar versions for about 45% of their soda, up from 7% in 2020. On <a href="https://www.kurly.com/" target="_blank" rel="noopener">Kurly</a>, a Korean online grocery store, several brands such as Chilsung Cider and Milkis cost the same with or without sugar, and Coke Zero costs less than Coke. In Korea, zero-sugar soda has stopped growing, and shoppers have moved on to low-sugar sauces, bread, rice and protein. In India, Coca-Cola and PepsiCo already sell zero-sugar soda nationwide, so that category already has two large established sellers. No mass-market Indian brand selling low-sugar sauces, bread, rice or protein foods was found.</p>
     <p class="by">Pranjal Parashar, 23 December 2026. Do not treat this as investment advice.</p>
   </div>
   <div class="mosaic" id="mosaic"></div>
@@ -138,8 +137,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
 </div></section>
 
 <section id="packaging"><div class="wrap">
-  <h2>How Koreans package it</h2>
-  <p class="intro">None of these packs looks like diet food.</p>
+  <h2 style="margin-bottom:28px">How Koreans package it</h2>
   <div class="pats" id="pats"></div>
 </div></section>
 
@@ -153,8 +151,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
 </div></section>
 
 <section id="moves"><div class="wrap">
-  <h2>What Korean brands did, and how to do it in India</h2>
-  <p class="intro">Korean brands made 21 moves, and the eight covered below are the ones that matter most for India.</p>
+  <h2 style="margin-bottom:28px">What Korean brands did, and how to do it in India</h2>
   <div id="deeps"></div>
   <h2 style="margin-bottom:28px">The other 13 moves</h2>
   <div class="moves" id="rest"></div>
@@ -398,9 +395,8 @@ const LABELS=[
 ['Oneul rice soju Zero Sugar',1002310506,'Erythritol, enzyme-modified stevia','13.2% alcohol','ricesoju'],
 ['CJ Hetbahn blood-sugar rice',1000154398,'None. Adds indigestible maltodextrin (3.1%) as fibre','300 kcal and 5.3 g fibre per 210 g','hetbahn']
 ];
-const WHEN={now:'Copy now',work:'Adapt it first',future:'Wait'};
 const DEEP=[
-{id:'zero-version',s:'now',t:'Make a zero version of something people already buy',imgs:[5082285,1000107718,1001032081,1001105458,1000958611,1000535273],
+{id:'zero-version',t:'Make a zero version of something people already buy',imgs:[5082285,1000107718,1001032081,1001105458,1000958611,1000535273],
  korea:['Lotte Chilsung launched zero-sugar versions of Chilsung Cider, Pepsi and Milkis, and Coca-Cola did the same for Coke, Sprite and Fanta.','Older brands followed: Birak Sikhye rice punch, McCol barley soda, Maxim coffee mix and Mitte cocoa. In October 2024 Lotte launched Zero Choco Pie and sold 6m packs in 50 days.','Zero-sugar versions grew from 6.6% of Korean soda sales in 2020 to 24.9% in 2022 and about 45% by 2025.'],
  why:'People already knew the drink, paid the same and found it on the same shelf. Buyers who moved to the zero-sugar version paid nothing extra and had to make no extra effort to find it.',
  catch:'Most buyers only moved from one version to the other. A zero version protects a brand\'s sales but adds few new ones.',
@@ -408,7 +404,7 @@ const DEEP=[
  play:'If you own a famous brand, launch the zero version at the same price. If you do not own a famous brand, launch a zero-sugar product from day one as Narangd did, and choose a drink without fizz: aam panna, sherbet, jaljeera, thandai or kokum. These still drinks pay 5% GST, whereas fizzy drinks pay 40%.',
  wrong:'After two years, Indian zero versions still sell less than 10% of what the original sells.',who:'Coca-Cola, PepsiCo, Hamdard, Shunya Fizz, Chini Kum',
  more:[['What to check before you launch','McCol Zero reaches shoppers with 23 months left before it expires, so removing sugar need not shorten a soda\'s shelf life.'],['What Coca-Cola charges for novelty','Zero Zero costs 93% more per mL than Coke Zero Sugar. Its sales will show whether Indians pay extra to avoid caffeine too.'],['What an investor should track','Compare each zero-sugar product\'s quick-commerce sales with the original\'s. Once the zero-sugar version passes 10% of the original\'s sales, buyers have started to switch.']],src:['kurly','zz','gst']},
-{id:'pantry',s:'now',t:'Cut the sugar in sauces, jams and side dishes',imgs:[1002081923,1000570038,1000561979,1001062784,1001411059,1000606455],
+{id:'pantry',t:'Cut the sugar in sauces, jams and side dishes',imgs:[1002081923,1000570038,1000561979,1001062784,1001411059,1000606455],
  korea:['Kurly lists 189 low-sugar sauces and 162 ready meals, against 151 zero-sugar sodas. A single brand, Vivid Kitchen, sells 52 low-sugar products on its own.','Ottogi\'s low-sugar ketchup has 79% less sugar than its regular one.','Ottogi put its light tuna, ketchup, jam and peaches under the Light&Joy name and grew sales more than 40% in the first half of 2026.','Low sugar has reached braised eggs, anchovies, bread, rice cakes and sweet sushi.'],
  why:'Allulose lets a sauce brown and thicken as sugar does. People buy condiments again and again, so one switch pays for years.',
  catch:'In Korea, allulose costs about four times as much as sugar, which made low-sugar sauces expensive to produce. Korean sauce makers waited until Samyang and Daesang produced it at scale.',
@@ -416,7 +412,7 @@ const DEEP=[
  play:'Launch a ketchup, two chutneys and a jam under one name, made by a sauce contractor. Halve the sugar in one range and price it close to regular. Remove the sugar entirely from the other range and charge more for it, then sell both ranges on quick commerce first before moving into supermarkets.',
  wrong:'Fewer than one in five buyers reorder the ketchup within 90 days.',who:'Sundrop, Yoga Bar and Open Secret, in peanut butter only',
  more:[['How big the market looks','IMARC values Indian tomato ketchup at about $761m in 2025 and expects it to grow about 15% a year.'],['Who could move first','Kissan, Veeba, Del Monte, Cremica and Tops all sell ketchup and could add a low-sugar one within months.'],['What to make first','Ottogi ships its ketchup at room temperature and Vivid Kitchen ships its gochujang chilled, so start with a product that keeps without a fridge.'],['Where to sell next','Korean restaurants now buy low-sugar oyster sauce and marinades. An Indian brand could supply cloud kitchens, as Veeba supplied Domino\'s.']],src:['ketchup','ottogi','kissan','kb2b','veeba']},
-{id:'blood-sugar',s:'work',t:'Sell rice and atta that help control blood sugar',imgs:[1000154398,1000285472,1001234073,1001924355,1001395637],
+{id:'blood-sugar',t:'Sell rice and atta that help control blood sugar',imgs:[1000154398,1000285472,1001234073,1001924355,1001395637],
  korea:['CJ adds 3.1% indigestible maltodextrin to its Hetbahn rice and prints that it "may help control post-meal blood sugar". A pack of six 210 g bowls sells for ₩13,600 on Kurly.','Kurly sells it beside tofu noodles, Grainbow lunch boxes and Newcare diabetic drinks, all in the grocery aisle.'],
  why:'Korea publishes a list of ingredients and the claims they allow. A maker who adds enough of one can print the claim without running its own trial.',
  catch:'The claim must stay modest, and the pack must say that the rice does not treat disease.',
@@ -427,15 +423,15 @@ const DEEP=[
  ['What Indian pharmacies sell today',['Apollo operates 5,739 pharmacy stores in India. Its pharmacy company sold ₹8,503 cr in FY25 and made a 7.7% margin offline.','Tata 1mg fills its diabetes shelf with powders and drinks such as Horlicks Diabetes Plus (₹723 for 400 g), Celevida, Pro360 and PentaSure, and stocks almost no rice, atta or batter there.','A staple could sit next to the medicines and test strips that these buyers come for.']],
  ['What FSSAI asks for','Its claims rules require evidence for a health claim and prior approval for a claim to reduce disease risk. Budget for the study and the paperwork before you print a pack.'],
  ['How to launch',['Sell one ready rice or atta in the first year, and publish its GI study.','Ask Apollo and Tata 1mg for their terms early. A chain that makes 7.7% will push for a large cut.','Hand out samples at diabetes clinics.','Show the glucose curve from a small sensor study on the product page.']]],src:['cjph','cjph2','apollo','onemg','ashir','claims']},
-{id:'protein',s:'now',t:'Add protein to low-sugar food',imgs:[1000205509,1002153436,1000229094,1001718445],
+{id:'protein',t:'Add protein to low-sugar food',imgs:[1000205509,1002153436,1000229094,1001718445],
  korea:['Koreans spent ₩450bn on protein food in 2023, and forecasters expect about ₩800bn in 2026. The convenience-store chain GS25 stocks more than 50 protein drinks, and the online grocer Kurly lists 662 protein products.','Noldam sold about ₩33bn of high-protein, low-sugar bread in 2025, twice as much as in 2024.'],
  why:'Shoppers had stopped noticing "zero" on packs, so adding protein gave them a second reason to buy low-sugar food.',
- catch:'Whey prices swing, and the margin swings with them.',
+ catch:'[Whey prices swing](../../files/India_Whey_Glut_Who_Wins.pdf), and the margin swings with them.',
  india:['Imported whey costs ₹2,300 to ₹3,000 a kilo. If it falls to ₹1,000 to ₹1,500, brands can sell protein in ₹20 to ₹50 packs instead of ₹2,500 tubs.','The Whole Truth, Yoga Bar, SuperYou, Amul and Awsum already sell protein snacks. No mass-market protein pav, lassi or zero-sugar chai premix was found.'],
  play:'Develop the pav, the lassi and the premix now, then launch them once whey gets cheaper.',
  wrong:'Whey stays above ₹2,000 a kilo through 2027.',who:'The Whole Truth, Yoga Bar, SuperYou, Amul, Awsum',
  more:[['What good products contain','CU\'s ₩5,600 lunch box packs 37 g of protein and 1 g of sugar. The Protein Plus Project loaf has 14 g of protein and 1.7 g of sugar per 100 g.'],['How Indian protein brands perform','The Whole Truth earned ₹216 cr in FY25, lost ₹28 cr and raised $51m in 2026. RiteBite Max Protein broke even when Zydus bought it and now earns close to a 10% EBITDA margin.']],src:['noldam','klow','twt','zydus','prot']},
-{id:'sweetener',s:'work',t:'Make or blend the sweetener yourself',imgs:[1001584701,1001090639,1000670445],
+{id:'sweetener',t:'Make or blend the sweetener yourself',imgs:[1001584701,1001090639,1000670445],
  korea:['Samyang spent ₩140bn on a plant that makes 13,000 tonnes of allulose a year, and it supplies Coca-Cola Korea.','Daesang makes its own allulose and tests blends with an electronic tongue.','CJ and MyNormal also sell allulose to home cooks.'],
  why:'Whoever makes the sweetener earns something on every product that uses it.',
  catch:'A plant costs a lot and earns nothing if food makers stop ordering.',
@@ -443,7 +439,7 @@ const DEEP=[
  play:'Buy allulose while its price falls. Blend allulose for sweet shops and dairies, or sell it to home cooks for halwa, kheer and baking. Leave building the plant that makes allulose to a company with more capital.',
  wrong:'FSSAI keeps limiting allulose to the companies that applied for it, or allulose never falls below five times the price of sugar.',who:'Zydus, Hexicose Foods, The Sweet Change',
  more:[['Who sells what in India',['Sugar Free Green has grown by more than 10% for 20 quarters in a row.','The Sweet Change sells monk fruit drops and blends, and it earned ₹1.3 cr in November 2026.','1-2-Taste imports allulose into India under the allSWEET brand, and in October 2024 the company became the first that FSSAI approved to do so. Hexicose also supplies allulose in India, for about ₹400 a kilo.']],['What nobody sells yet','No allulose syrup or gram-for-gram powder for Indian home cooks was found.']],src:['zydus','tsc','allu','allu2','samyang']},
-{id:'front-label',s:'now',t:'Print the sweetener and calories on the front',imgs:[1000570038,1001032081,1000148002,1000958611],
+{id:'front-label',t:'Print the sweetener and calories on the front',imgs:[1000570038,1001032081,1000148002,1000958611],
  korea:['Since January 2026 a Korean pack that says "zero sugar" must also say "contains sweeteners" and give the calories, and ingredient lists must flag 22 sweeteners.','Birak Sikhye, Jaim, Lotte and Ottogi printed calories or comparisons on their packs anyway.'],
  why:'A brand that explains itself first gives critics nothing to expose.',
  catch:'Some people avoid sweeteners and will put the pack back.',
@@ -451,7 +447,7 @@ const DEEP=[
  play:'Print the calories, the sweetener and a comparison with the regular version on the front from the first batch, and keep total sugar under FSSAI\'s coming front-of-pack warning limit.',
  wrong:'In quick-commerce tests, the honest pack loses more first-time buyers than it gains in repeat orders.',who:'None found',
  more:[['How to prepare for the warning labels',['Count the sugar that fruit and tomato bring, since FSSAI must set its limit on total sugar.','Leave space on the front. Each hexagon will cover at least 4 to 5% of it.','If you cut calories by some other route, say which route on the pack. Korean soju makers did not disclose their route, and buyers felt misled as a result.']]],src:['fop','fop2','label','soju']},
-{id:'treat',s:'now',t:'Sell low sugar as a treat',imgs:[1002730769,1000958611,1000239125,1002591301],
+{id:'treat',t:'Sell low sugar as a treat',imgs:[1002730769,1000958611,1000239125,1002591301],
  korea:['Listings on Kurly promise sweets you can "enjoy without sugar worries", and few of these listings present the products as diet food.','Photos show chocolate and fruit up close.','People in their 20s and 30s were the first to buy, and they call the habit "healthy pleasure".'],
  why:'People buy treats more often than they buy health food.',
  catch:'Because many shoppers without a medical reason will not pay extra, selling low sugar as a treat works best at the regular price.',
@@ -459,7 +455,7 @@ const DEEP=[
  play:'Show the food on the front. Put the sugar count and sweetener where a diabetic buyer will look for them.',
  wrong:'Diabetic buyers turn out to buy most low-sugar food in India, and they trust a treat pack less.',who:'Go Zero, Chini Kum, Sorry Sugar, Yummy Bee',
  more:[['How to test it','Sell the same mithai or biscuit in two packs for eight weeks, one that shows a treat and one that talks about health. Compare the first orders and repeat orders that each pack gets over those eight weeks. Younger buyers may prefer the first and diabetic buyers the second, in which case you need both.']],src:['lala','gozero','sorry','hmc']},
-{id:'flavours',s:'now',t:'Keep launching flavours',imgs:[1002310506,1000322284,1000646501,1000107718],
+{id:'flavours',t:'Keep launching flavours',imgs:[1002310506,1000322284,1000646501,1000107718],
  korea:['Saero added apricot, darae and omija versions, gave the brand a mascot called Saero Gumi and opened a pop-up in Seongsu that drew over 1,000 people a day.','Korean makers have launched more than 100 zero-sugar sodas, but shops still sell only about 50 of them.'],
  why:'A new flavour gives people a reason to try again and gives shops a reason to move the shelf around.',
  catch:'Soda sales stayed flat while the number of flavours rose 47%.',
@@ -469,31 +465,31 @@ const DEEP=[
  more:[['What others tried','Lalasweet launched a matcha bar with a buy-two-get-one offer and sold 700,000 roll cakes in about two months.'],['What a launch costs in India','Some quick-commerce apps charge up to ₹25,000 to list one product in one state. Coca-Cola launched Zero Zero only on Zepto, and Chini Kum launched only on Instamart.']],src:['saero','lala','qc','zz','chini']}
 ];
 const MOVES=[
-{s:'now',t:'Design low-sugar packs like treats',k:'Lalasweet stamps a small mark on a large photo of chocolate, while zero-sugar sodas keep the original design of their sugared versions.',i:'Indian sugar-free shelves look like a pharmacy.',w:'Go Zero, Brooklyn Creamery, Sorry Sugar',f:'Diabetic buyers dominate, and they distrust the treat pack.',
+{t:'Design low-sugar packs like treats',k:'Lalasweet stamps a small mark on a large photo of chocolate, while zero-sugar sodas keep the original design of their sugared versions.',i:'Indian sugar-free shelves look like a pharmacy.',w:'Go Zero, Brooklyn Creamery, Sorry Sugar',f:'Diabetic buyers dominate, and they distrust the treat pack.',
  more:[['How fast Lalasweet grew','CU sold about 300,000 Lalasweet ice creams in 2022, 3.3m in 2023 and 4.4m by mid-April 2024, and people in their 20s and 30s bought 71.2% of those ice creams.']],src:['lala','onemg']},
-{s:'work',t:'Put one mark on every low-sugar product',k:'Daesang prints LOWTAG, Ottogi prints Light&Joy and Lotte prints ZERO.',i:'No Indian shelf carries a low-sugar mark, so a quick-commerce app could create a low-sugar aisle to fill that role.',w:'None found',f:'Indians search for products and never browse a shelf.',
+{t:'Put one mark on every low-sugar product',k:'Daesang prints LOWTAG, Ottogi prints Light&Joy and Lotte prints ZERO.',i:'No Indian shelf carries a low-sugar mark, so a quick-commerce app could create a low-sugar aisle to fill that role.',w:'None found',f:'Indians search for products and never browse a shelf.',
  more:[['What earns a LOWTAG','A product needs under 5 g of sugar per 100 g, or under 2.5 g per 100 mL. Korea\'s regulator uses the same limits. By November 2026 Daesang had sold 3m units of LOWTAG sauces and dressings.'],['What India will have','FSSAI\'s red hexagon will tell shoppers which foods to avoid, but no mark yet tells them which foods to choose.']],src:['lowtag','klow','fop']},
-{s:'now',t:'Let customers choose the next product',k:'MyNormal raised money on Wadiz, ran a health channel on YouTube and let Instagram followers vote on flavours.',i:'The Whole Truth lets its founder front its content.',w:'The Whole Truth, Sorry Sugar',f:'Meta ads cost too much once a brand passes ₹50 cr in yearly sales.',
+{t:'Let customers choose the next product',k:'MyNormal raised money on Wadiz, ran a health channel on YouTube and let Instagram followers vote on flavours.',i:'The Whole Truth lets its founder front its content.',w:'The Whole Truth, Sorry Sugar',f:'Meta ads cost too much once a brand passes ₹50 cr in yearly sales.',
  more:[['What MyNormal did next','MyNormal started buying Meta ads in 2023 and grew sales about fivefold in two years with 36 staff. Two days after someone buys allulose from MyNormal, the company emails them a recipe that uses it.'],['What The Whole Truth spent','It spent ₹41 cr on ads in FY25 to earn ₹216 cr. Plan to pay for growth once your first followers have bought.']],src:['myn','twt']},
-{s:'work',t:'Launch through convenience stores or quick commerce',k:'CU widened its low-sugar range from about 100 to 260 products in two years. Sales rose 94%, 68% and 96% in 2022, 2023 and 2024.',i:'Go Zero makes about 95% of its sales on quick commerce.',w:'Go Zero, Chini Kum',f:'The apps launch their own low-sugar brands.',
+{t:'Launch through convenience stores or quick commerce',k:'CU widened its low-sugar range from about 100 to 260 products in two years. Sales rose 94%, 68% and 96% in 2022, 2023 and 2024.',i:'Go Zero makes about 95% of its sales on quick commerce.',w:'Go Zero, Chini Kum',f:'The apps launch their own low-sugar brands.',
  more:[['What quick commerce costs',['Apps take 15 to 25%. With ads, a brand often gives up 30 to 35% of its price.','Some ask for ₹8 to 10 lakh of ads a quarter before they show a brand prominently.','They return what they cannot sell. A brand needs about a 70% gross margin to break even.']],['How CU helps small brands','CU developed low-sugar konjac noodles with MyNormal and healthy meals with the city of Seoul. An Indian brand could propose the same kind of joint product development to an app.']],src:['cu','klow','qc','gozero']},
-{s:'now',t:'Find buyers on marketplaces, then bring them to your own site',k:'MyNormal finds buyers on Coupang and Kurly. It keeps them on its own site with monthly gifts and early access.',i:'A brand can win first orders on quick commerce and Amazon, then take repeat orders on WhatsApp.',w:'The Sweet Change',f:'Repeat buyers go back to quick commerce anyway.',
+{t:'Find buyers on marketplaces, then bring them to your own site',k:'MyNormal finds buyers on Coupang and Kurly. It keeps them on its own site with monthly gifts and early access.',i:'A brand can win first orders on quick commerce and Amazon, then take repeat orders on WhatsApp.',w:'The Sweet Change',f:'Repeat buyers go back to quick commerce anyway.',
  more:[['Who does it in India','The Sweet Change sells on its own site, Amazon and Blinkit. It grew from ₹50 lakh a month in June 2026 to ₹1.3 cr in November. Go Zero relied on the apps instead and still found a buyer.']],src:['myn','tsc','gozero']},
-{s:'work',t:'Match the original\'s price',k:'Zero-sugar drinks and mass-market ice cream cost the same as their regular versions in Korea, whereas Zero Choco Pie carries a premium of about 65% per gram.',i:'Zero-sugar cola costs the same as regular cola: a 300 mL Thums Up XForce sells for ₹40, the same as the regular 300 mL cola. Sugar-free mithai, by contrast, costs 21% to 168% more than regular mithai.',w:'Coca-Cola, PepsiCo',f:'Allulose costs too much for a startup to match anyone.',
+{t:'Match the original\'s price',k:'Zero-sugar drinks and mass-market ice cream cost the same as their regular versions in Korea, whereas Zero Choco Pie carries a premium of about 65% per gram.',i:'Zero-sugar cola costs the same as regular cola: a 300 mL Thums Up XForce sells for ₹40, the same as the regular 300 mL cola. Sugar-free mithai, by contrast, costs 21% to 168% more than regular mithai.',w:'Coca-Cola, PepsiCo',f:'Allulose costs too much for a startup to match anyone.',
  more:[['How GST helps','A fizzy drink with sugar or sweetener pays 40% GST. A fruit, milk or plant drink without fizz pays 5%. A brand that leaves out the bubbles can spend the difference on sweetener.']],src:['gst','kurly']},
-{s:'work',t:'Spend years on one hard product',k:'Lotte spent two years developing Zero Choco Pie, and CJ spent six years developing its blood-sugar rice.',i:'Sugar binds mithai, preserves it and gives it texture, so few have managed without it.',w:'Yummy Bee, Healthy Mithai Co.',f:'No recipe tastes right and keeps well at a mass price.',
+{t:'Spend years on one hard product',k:'Lotte spent two years developing Zero Choco Pie, and CJ spent six years developing its blood-sugar rice.',i:'Sugar binds mithai, preserves it and gives it texture, so few have managed without it.',w:'Yummy Bee, Healthy Mithai Co.',f:'No recipe tastes right and keeps well at a mass price.',
  more:[['Where to start with mithai','Healthy Mithai Co. sweetens with stevia and claims half the calories. Stevia adds no bulk, so a mass-price version will also need allulose, maltitol or erythritol.']],src:['cjph','hmc']},
-{s:'now',t:'Hire contract manufacturers',k:'Donggreen makes Lotte\'s Zero Mini Bites, Jamiwon makes MyNormal\'s jam and OK F bottles Sugarlolo.',i:'Indian contractors already make sauces, drinks and baked goods for other brands.',w:'Most Indian D2C food brands',f:'Contractors cannot cook with allulose consistently.',
+{t:'Hire contract manufacturers',k:'Donggreen makes Lotte\'s Zero Mini Bites, Jamiwon makes MyNormal\'s jam and OK F bottles Sugarlolo.',i:'Indian contractors already make sauces, drinks and baked goods for other brands.',w:'Most Indian D2C food brands',f:'Contractors cannot cook with allulose consistently.',
  more:[['How a contractor becomes a brand','Veeba started in 2013 by supplying restaurants, and Domino\'s was one of its early customers. It later sold to shoppers and says it passed ₹1,000 cr in FY24.'],['What to test first','Ask a contractor for trial batches with allulose, then check how they brown and how long they last.']],src:['kurly','veeba']},
-{s:'now',t:'Build a brand that a big company will buy',k:'Korean companies mostly built their own low-sugar lines.',i:'Kwality Wall\'s chose to buy Go Zero.',w:'Go Zero',f:'Indian companies build their own as well.',
+{t:'Build a brand that a big company will buy',k:'Korean companies mostly built their own low-sugar lines.',i:'Kwality Wall\'s chose to buy Go Zero.',w:'Go Zero',f:'Indian companies build their own as well.',
  more:[['What Kwality Wall\'s brings','It gives Go Zero factories, cheaper ingredients and about 2.2 lakh freezer cabinets.'],['What could go wrong','Kissan launches its own chutneys and ITC sells its own low-GI atta. A big company will pay most for a brand that reaches buyers it cannot.']],src:['gozero','gozero2','kissan','ashir']},
-{s:'future',t:'Sell zero-sugar soju and light beer',k:'Saero zero-sugar soju sold over 800m bottles by the end of 2025, and the light beer Terra Light sold 10m units in two weeks.',i:'Each state sets its own excise rules, and nobody can advertise liquor.',w:'Budweiser 0.0',f:'Indian drinkers ignore the sugar in alcohol.',
+{t:'Sell zero-sugar soju and light beer',k:'Saero zero-sugar soju sold over 800m bottles by the end of 2025, and the light beer Terra Light sold 10m units in two weeks.',i:'Each state sets its own excise rules, and nobody can advertise liquor.',w:'Budweiser 0.0',f:'Indian drinkers ignore the sugar in alcohol.',
  more:[['What the label hides','A bottle of zero-sugar soju has about 326 kcal and a regular one about 400, and makers cut those calories mostly by lowering the alcohol content.'],['What could speed it up','GLP-1 drugs dull the appetite for alcohol and sweets. As more Indians take them, more may reach for a lighter drink.']],src:['saero','soju','beer','bud']},
-{s:'now',t:'Sell zero-sugar mixers',k:'Hite Jinro sells tonic water beside its soju.',i:'A company can advertise a mixer where it cannot advertise liquor.',w:'Svami',f:'People buy whichever mixer costs least.',
+{t:'Sell zero-sugar mixers',k:'Hite Jinro sells tonic water beside its soju.',i:'A company can advertise a mixer where it cannot advertise liquor.',w:'Svami',f:'People buy whichever mixer costs least.',
  more:[['Who sells them now','Svami sells a 3-calorie tonic and a 2-calorie cola. In 2021 its founder valued the mixer market at about $4bn.'],['What to try','Launch a kokum tonic or a jaljeera soda beside the snacks on quick commerce, and expect to pay 40% GST because these drinks are fizzy.']],src:['svami','gst']},
-{s:'work',t:'Show buyers their own glucose curves',k:'i-SENS sold ₩17.8bn of glucose sensors in the first half of 2026. MyNormal sells glucose meters next to its food, so buyers can check their own glucose curves.',i:'Ultrahuman and Abbott already sell sensors.',w:'Ultrahuman, Abbott',f:'Sensors stay too expensive to wear twice.',
+{t:'Show buyers their own glucose curves',k:'i-SENS sold ₩17.8bn of glucose sensors in the first half of 2026. MyNormal sells glucose meters next to its food, so buyers can check their own glucose curves.',i:'Ultrahuman and Abbott already sell sensors.',w:'Ultrahuman, Abbott',f:'Sensors stay too expensive to wear twice.',
  more:[['What it costs','Ultrahuman charges ₹4,699 for a two-week sensor and ₹1,08,999 for a year. Few people will pay that every month to watch a bowl of rice.'],['How to use it anyway','Pay for 50 people to wear sensors. Feed them your rice and regular rice, then print the two curves on the pack.']],src:['isens','uh','myn']},
-{s:'future',t:'Put body scanners in gyms and pharmacies',k:'InBody earned ₩233.9bn in 2025 from scanners in gyms, clinics and health centres.',i:'A gym could scan members and then sell them protein and low-sugar food.',w:'Cult.fit, Ultrahuman',f:'Indian gyms refuse to pay for scanners.',
+{t:'Put body scanners in gyms and pharmacies',k:'InBody earned ₩233.9bn in 2025 from scanners in gyms, clinics and health centres.',i:'A gym could scan members and then sell them protein and low-sugar food.',w:'Cult.fit, Ultrahuman',f:'Indian gyms refuse to pay for scanners.',
  more:[['What remains unknown','InBody keeps about 16% of its sales as operating profit, while Samsung charges no subscription for the Galaxy Ring. Nobody has shown that Indians will pay every month for body data.']],src:['inbody','uh']}
 ];
 const OPPS=[
@@ -542,14 +538,15 @@ const won=n=>'₩'+n.toLocaleString('en-US');
 const NAME=Object.fromEntries(P.map(p=>[p[0],p[2]]));
 const shot=(id,cap)=>`<figure><div class="shot"><img src="img/${id}.jpg" alt="${esc(NAME[id])}" loading="lazy" width="497" height="640"></div>${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
 const imgs=ids=>`<div class="imgs">${ids.map(i=>shot(i,NAME[i])).join('')}</div>`;
-const txt=x=>Array.isArray(x)?`<ul>${x.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:`<p>${esc(x)}</p>`;
+const fmt=s=>esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+const txt=x=>Array.isArray(x)?`<ul>${x.map(v=>`<li>${fmt(v)}</li>`).join('')}</ul>`:`<p>${fmt(x)}</p>`;
 const link=([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 const panel=(secs,src)=>`<div class="md">${secs.map(([h,b])=>`<div>${h?`<h4>${esc(h)}</h4>`:''}${txt(b)}</div>`).join('')}${src?`<div class="srcs">${src.map(k=>link(S[k])).join('')}</div>`:''}</div>`;
 const more=h=>`<details class="more"><summary><span class="o">More detail</span><span class="c">Hide detail</span></summary>${h}</details>`;
 // a grid item's panel follows it in the DOM and dense flow drops it below the row, so the item stays put
 const opener='<button type="button" class="link opener" aria-expanded="false">More detail</button>';
 const below=(name,h)=>h.replace('<div class="md">',`<div class="md open-wide" hidden><h3>${esc(name)}</h3>`);
-const dl=rows=>`<dl>${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${Array.isArray(v)?txt(v):esc(v)}</dd></div>`).join('')}</dl>`;
+const dl=rows=>`<dl>${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${Array.isArray(v)?txt(v):fmt(v)}</dd></div>`).join('')}</dl>`;
 
 $('mosaic').innerHTML=[[5082285,'Chilsung Cider Zero'],[1000958611,'Lotte Zero Choco Pie'],[1001032081,'Birak Sikhye Zero'],[1000570038,'Ottogi Low Sugar Ketchup'],[1002730769,'Lalasweet low-sugar bars'],[1002310506,'Oneul rice soju']].map(([i,c])=>shot(i,c)).join('');
 $('bl').innerHTML=BL.map(x=>`<li><h3>${esc(x.h)}</h3><p>${esc(x.t)}</p>${more(panel(x.more,x.src))}</li>`).join('');
@@ -577,8 +574,8 @@ const rows=(el,cols,data,act)=>{
 rows($('labels'),['','','Sweeteners','Label'],LABELS.map(([n,id,s,v,f])=>({cells:[{pic:id},n,s,v],head:1,sub:f&&`<img src="img/labels/${f}.jpg" alt="Label of ${esc(n)}" loading="lazy">`})),['See label','Hide label']);
 rows($('watch'),['','What it does','Latest figure'],BRANDS.map(([n,w,v,m,src])=>({cells:[n,w,v],head:0,sub:panel(m,src)})),['More detail','Hide detail']);
 
-$('deeps').innerHTML=DEEP.map(d=>`<article class="deep" id="move-${d.id}"><div><h3>${esc(d.t)}</h3><p class="when">${WHEN[d.s]}</p>${dl([['What Korea did',d.korea],['Why it worked',d.why],['What went wrong',d.catch],['What India has',d.india],['What to do',d.play],['What would disprove this',d.wrong],['Who does some of this in India',d.who]])}${more(panel(d.more,d.src))}</div>${imgs(d.imgs)}</article>`).join('');
-$('rest').innerHTML=MOVES.map(m=>`<article><h3>${esc(m.t)}</h3><p class="when">${WHEN[m.s]}</p>${dl([['What Korea did',m.k],['What India has',m.i],['Who does some of this in India',m.w],['What would disprove this',m.f]])}${opener}</article>${below(m.t,panel(m.more,m.src))}`).join('');
+$('deeps').innerHTML=DEEP.map(d=>`<article class="deep" id="move-${d.id}"><div><h3>${esc(d.t)}</h3>${dl([['What Korea did',d.korea],['Why it worked',d.why],['What went wrong',d.catch],['What India has',d.india],['What to do',d.play],['What would disprove this',d.wrong],['Who does some of this in India',d.who]])}${more(panel(d.more,d.src))}</div>${imgs(d.imgs)}</article>`).join('');
+$('rest').innerHTML=MOVES.map(m=>`<article><h3>${esc(m.t)}</h3>${dl([['What Korea did',m.k],['What India has',m.i],['Who does some of this in India',m.w],['What would disprove this',m.f]])}${opener}</article>${below(m.t,panel(m.more,m.src))}`).join('');
 $('opps').innerHTML=OPPS.map(o=>`<article class="opp" id="${o.id}"><div><h3>${esc(o.t)}</h3><dl>${o.rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${more(panel(o.more,o.src))}</div>${imgs(o.imgs)}</article>`).join('');
 
 const bars=(el,data,hi)=>{const max=Math.max(...data.map(r=>r[1]));el.innerHTML=data.map(([l,n])=>`<div class="bar${hi&&hi.includes(l)?' hi':''}"><span>${l}</span><span class="f" style="width:${(n/max*100).toFixed(1)}%"></span><span class="n">${n}</span></div>`).join('')};
